@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adolphe Électro-Shop</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="navbar">
+  <div>
+    <h2>Adolphe <span>Électro-Shop</span></h2>
+    <p>🔥 Livraison rapide à Kamina-Ville 🔥</p>
+  </div>
+  <button onclick="ouvrirPanier()"><i class="fa-solid fa-cart-shopping"></i> (<span id="nombrePanier">0</span>)</button>
+</div>
+
+<div class="search-box">
+  <input type="text" id="search" placeholder="Rechercher un produit ici..." onkeyup="rechercher()">
+</div>
+
+<div class="filtres">
+  <button onclick="filtrer('Promotion', event)" class="btn-filtre active">🔥 Promotion</button>
+  <button onclick="filtrer('Smartphone', event)" class="btn-filtre">Smartphones</button>
+  <button onclick="filtrer('Ordinateur', event)" class="btn-filtre">Ordinateurs</button>
+  <button onclick="filtrer('Accessoire', event)" class="btn-filtre">Accessoires</button>
+  <button onclick="filtrer('Réseau', event)" class="btn-filtre">Réseaux</button>
+  <button onclick="filtrer('Maison', event)" class="btn-filtre">Objets</button>
+  <button onclick="afficherPage('apropos', event)" class="btn-filtre">À propos de nous</button>
+  <button onclick="afficherPage('contact', event)" class="btn-filtre">Contact</button>
+  <button onclick="afficherPage('historique', event)" class="btn-filtre">Historique</button>
+</div>
+
+<div id="page-produits" class="produits"></div>
+<div id="page-static"></div>
+
+<!-- Popups -->
+<div id="popupImage" class="popup" onclick="fermerImage()">
+  <div class="popup-content-img" onclick="event.stopPropagation()">
+    <span class="close" onclick="fermerImage()">&times;</span>
+    <img id="imgZoom" src="" alt="Zoom produit">
+  </div>
+</div>
+<div id="popupProduit" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="fermerProduit()">&times;</span>
+    <h2 id="titreProduit"></h2>
+    <div id="variantesProduit"></div>
+  </div>
+</div>
+<div id="popupPanier" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="fermerPanier()">&times;</span>
+    <h2>Votre Panier</h2>
+    <div id="listePanier"></div>
+    <p><b>Total: <span id="totalPanier">0</span> FC</b></p>
+    <form id="formCommande" onsubmit="envoyerCommande(event)">
+      <h3>Infos Livraison</h3>
+      <input id="nomClient" placeholder="Votre Nom complet" required>
+      <input id="telClient" placeholder="Votre Numéro WhatsApp" required>
+      <textarea id="adresseClient" placeholder="Adresse: Commune, Quartier, Av" required></textarea>
+      <select id="paiement">
+        <option>M-Pesa</option><option>Airtel Money</option><option>Orange Money</option><option>Espèces</option>
+      </select>
+      <button type="submit" class="btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> Commander sur WhatsApp</button>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
